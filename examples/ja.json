@@ -1,0 +1,11 @@
+{
+  "account": {
+    "title": "アカウント",
+    "greeting": "こんにちは、{user}",
+    "signOut": ""
+  },
+  "inbox": {
+    "unread": "未読 {count} 件",
+    "archive": "アーカイブ"
+  }
+}

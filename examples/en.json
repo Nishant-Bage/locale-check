@@ -1,0 +1,11 @@
+{
+  "account": {
+    "title": "Your account",
+    "greeting": "Hello, {name}",
+    "signOut": "Sign out"
+  },
+  "inbox": {
+    "unread": "{count} unread",
+    "empty": "You're all caught up"
+  }
+}
