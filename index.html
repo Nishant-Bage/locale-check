@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f5f8">
+    <meta name="description" content="Compare two localization JSON files for missing keys, changed placeholders, empty strings, and type differences in your browser.">
+    <title>Locale Check · Translation review</title>
+    <link rel="stylesheet" href="./src/styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <a href="#workspace" class="skip">Skip to workspace</a>
+    <header class="topbar">
+      <div class="shell masthead">
+        <span class="wordmark"><span aria-hidden="true" class="brand-mark">{✓}</span>Locale Check</span>
+        <span class="privacy">Files stay on this device</span>
+      </div>
+    </header>
+    <main id="workspace" class="shell">
+      <header class="intro">
+        <h1>Translation review</h1>
+        <p>Compare a reference locale with its translation to catch missing keys and broken placeholders.</p>
+      </header>
+      <form id="comparison" novalidate>
+        <div class="inputs">
+          <section class="panel editor" aria-labelledby="reference-heading">
+            <div class="panel-heading">
+              <h2 id="reference-heading"><label for="reference">Reference JSON</label></h2>
+              <label class="file-control">Open file<input type="file" id="reference-file" aria-label="Open reference JSON file" accept=".json,application/json"></label>
+            </div>
+            <textarea id="reference" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="reference-info reference-error"></textarea>
+            <div class="editor-foot"><span id="reference-info">Pasted JSON</span></div>
+            <p id="reference-error" class="error" role="alert" hidden></p>
+          </section>
+          <section class="panel editor" aria-labelledby="translation-heading">
+            <div class="panel-heading">
+              <h2 id="translation-heading"><label for="translation">Translation JSON</label></h2>
+              <label class="file-control">Open file<input type="file" id="translation-file" aria-label="Open translation JSON file" accept=".json,application/json"></label>
+            </div>
+            <textarea id="translation" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="translation-info translation-error"></textarea>
+            <div class="editor-foot"><span id="translation-info">Pasted JSON</span></div>
+            <p id="translation-error" class="error" role="alert" hidden></p>
+          </section>
+        </div>
+        <div class="runbar">
+          <button class="primary" type="submit" id="run">Compare files</button>
+          <button class="plain" type="button" id="example">Load example</button>
+        </div>
+      </form>
+      <section class="panel results" aria-labelledby="report-heading">
+        <div class="report-heading">
+          <div>
+            <h2 id="report-heading">Comparison report</h2>
+            <p role="status" aria-live="polite" id="report-status">Choose files or paste JSON to begin.</p>
+          </div>
+          <button id="download" class="secondary" type="button" disabled>Download JSON</button>
+        </div>
+        <div id="report-body" hidden>
+          <div id="filter-bar" class="filter-bar">
+            <label for="kind">Show</label>
+            <select id="kind">
+              <option value="all">All issues</option>
+              <option value="missing">Missing keys</option>
+              <option value="extra">Extra keys</option>
+              <option value="type">Type differences</option>
+              <option value="placeholders">Placeholder differences</option>
+              <option value="empty">Empty translations</option>
+            </select>
+            <span id="filter-count" role="status"></span>
+          </div>
+          <ul id="issues" class="issues" aria-label="Comparison issues"></ul>
+          <p id="no-issues" class="empty-state" hidden></p>
+          <button class="secondary" id="show-more" type="button" hidden>Show more issues</button>
+        </div>
+      </section>
+      <noscript>This tool needs JavaScript to compare files in your browser.</noscript>
+    </main>
+  </body>
+</html>
